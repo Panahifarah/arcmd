@@ -1,0 +1,53 @@
+{
+  "boldWeight": 600,
+  "headingWeight": 400,
+  "tableAlign": "left",
+  "tableHeaderAlign": "left",
+  "dark": {
+    "paper": "#24273a",
+    "text": "#cad3f5",
+    "muted": "#a5adcb",
+    "headingText": "#cad3f5",
+    "boldText": "#cad3f5",
+    "accent": "#8bd5ca",
+    "tableHeader": "#181926",
+    "tableHeaderText": "#cad3f5",
+    "tableLine": "#363a4f",
+    "tableStripe": "#1e2030",
+    "highlight": "#eed49f40",
+    "codeFill": "#1e2030",
+    "codeBorder": "#363a4f",
+    "codeText": "#cad3f5",
+    "inlineCodeFill": "#363a4f",
+    "inlineCodeText": "#cad3f5",
+    "inlineTexFill": "#363a4f",
+    "texBlockFill": "#1e2030",
+    "quoteBar": "#8bd5ca",
+    "textColors": {
+      "gray": "#939ab7",
+      "red": "#ed8796",
+      "orange": "#f5a97f",
+      "yellow": "#eed49f",
+      "green": "#a6da95",
+      "blue": "#8aadf4",
+      "purple": "#c6a0f6"
+    },
+    "highlights": {
+      "light-gray": "#939ab726",
+      "medium-gray": "#939ab740",
+      "gray": "#939ab759",
+      "light-red": "#ed879626",
+      "red": "#ed879659",
+      "light-orange": "#f5a97f26",
+      "orange": "#f5a97f59",
+      "light-yellow": "#eed49f40",
+      "yellow": "#eed49f59",
+      "light-green": "#a6da9526",
+      "green": "#a6da9559",
+      "light-blue": "#8aadf426",
+      "blue": "#8aadf459",
+      "light-purple": "#c6a0f626",
+      "purple": "#c6a0f659"
+    }
+  }
+}

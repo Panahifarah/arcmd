@@ -1,0 +1,63 @@
+---
+whiskers:
+  version: "^2.5.1"
+  matrix:
+    - flavor
+    - accent
+  filename: "themes/{{ flavor.identifier }}/catppuccin-{{ flavor.identifier }}-{{ accent }}.json"
+---
+{%- set c = flavor.colors -%}
+{%- set a = flavor.colors[accent] -%}
+{
+  "boldWeight": 600,
+  "headingWeight": 400,
+  "tableAlign": "left",
+  "tableHeaderAlign": "left",
+  "{% if flavor.dark %}dark{% else %}light{% endif %}": {
+    "paper": "#{{ c.base.hex }}",
+    "text": "#{{ c.text.hex }}",
+    "muted": "#{{ c.subtext0.hex }}",
+    "headingText": "#{{ c.text.hex }}",
+    "boldText": "#{{ c.text.hex }}",
+    "accent": "#{{ a.hex }}",
+    "tableHeader": "#{{ c.crust.hex }}",
+    "tableHeaderText": "#{{ c.text.hex }}",
+    "tableLine": "#{{ c.surface0.hex }}",
+    "tableStripe": "#{{ c.mantle.hex }}",
+    "highlight": "#{{ c.yellow.hex }}40",
+    "codeFill": "#{{ c.mantle.hex }}",
+    "codeBorder": "#{{ c.surface0.hex }}",
+    "codeText": "#{{ c.text.hex }}",
+    "inlineCodeFill": "#{{ c.surface0.hex }}",
+    "inlineCodeText": "#{{ c.text.hex }}",
+    "inlineTexFill": "#{{ c.surface0.hex }}",
+    "texBlockFill": "#{{ c.mantle.hex }}",
+    "quoteBar": "#{{ a.hex }}",
+    "textColors": {
+      "gray": "#{{ c.overlay2.hex }}",
+      "red": "#{{ c.red.hex }}",
+      "orange": "#{{ c.peach.hex }}",
+      "yellow": "#{{ c.yellow.hex }}",
+      "green": "#{{ c.green.hex }}",
+      "blue": "#{{ c.blue.hex }}",
+      "purple": "#{{ c.mauve.hex }}"
+    },
+    "highlights": {
+      "light-gray": "#{{ c.overlay2.hex }}26",
+      "medium-gray": "#{{ c.overlay2.hex }}40",
+      "gray": "#{{ c.overlay2.hex }}59",
+      "light-red": "#{{ c.red.hex }}26",
+      "red": "#{{ c.red.hex }}59",
+      "light-orange": "#{{ c.peach.hex }}26",
+      "orange": "#{{ c.peach.hex }}59",
+      "light-yellow": "#{{ c.yellow.hex }}40",
+      "yellow": "#{{ c.yellow.hex }}59",
+      "light-green": "#{{ c.green.hex }}26",
+      "green": "#{{ c.green.hex }}59",
+      "light-blue": "#{{ c.blue.hex }}26",
+      "blue": "#{{ c.blue.hex }}59",
+      "light-purple": "#{{ c.mauve.hex }}26",
+      "purple": "#{{ c.mauve.hex }}59"
+    }
+  }
+}
