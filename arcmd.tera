@@ -1,63 +1,63 @@
 ---
 whiskers:
-  version: "^2.5.1"
+  version: "^2.10.0"
   matrix:
     - flavor
     - accent
   filename: "themes/{{ flavor.identifier }}/catppuccin-{{ flavor.identifier }}-{{ accent }}.json"
+  hex_format: "#{{r}}{{g}}{{b}}{{z}}"
 ---
-{%- set c = flavor.colors -%}
-{%- set a = flavor.colors[accent] -%}
+{%- set accent = flavor.colors[accent] -%}
 {
   "boldWeight": 600,
   "headingWeight": 400,
   "tableAlign": "left",
   "tableHeaderAlign": "left",
-  "{% if flavor.dark %}dark{% else %}light{% endif %}": {
-    "paper": "#{{ c.base.hex }}",
-    "text": "#{{ c.text.hex }}",
-    "muted": "#{{ c.subtext0.hex }}",
-    "headingText": "#{{ c.text.hex }}",
-    "boldText": "#{{ c.text.hex }}",
-    "accent": "#{{ a.hex }}",
-    "tableHeader": "#{{ c.crust.hex }}",
-    "tableHeaderText": "#{{ c.text.hex }}",
-    "tableLine": "#{{ c.surface0.hex }}",
-    "tableStripe": "#{{ c.mantle.hex }}",
-    "highlight": "#{{ c.yellow.hex }}40",
-    "codeFill": "#{{ c.mantle.hex }}",
-    "codeBorder": "#{{ c.surface0.hex }}",
-    "codeText": "#{{ c.text.hex }}",
-    "inlineCodeFill": "#{{ c.surface0.hex }}",
-    "inlineCodeText": "#{{ c.text.hex }}",
-    "inlineTexFill": "#{{ c.surface0.hex }}",
-    "texBlockFill": "#{{ c.mantle.hex }}",
-    "quoteBar": "#{{ a.hex }}",
+  "{{ if (cond=flavor.dark, t="dark", f="light" ) }}": {
+    "paper": "{{ base.hex }}",
+    "text": "{{ text.hex }}",
+    "muted": "{{ subtext0.hex }}",
+    "headingText": "{{ text.hex }}",
+    "boldText": "{{ text.hex }}",
+    "accent": "{{ accent.hex }}",
+    "tableHeader": "{{ crust.hex }}",
+    "tableHeaderText": "{{ text.hex }}",
+    "tableLine": "{{ surface0.hex }}",
+    "tableStripe": "{{ mantle.hex }}",
+    "highlight": "{{ yellow | mod(opacity=0.25) | hex }}",
+    "codeFill": "{{ mantle.hex }}",
+    "codeBorder": "{{ surface0.hex }}",
+    "codeText": "{{ text.hex }}",
+    "inlineCodeFill": "{{ surface0.hex }}",
+    "inlineCodeText": "{{ text.hex }}",
+    "inlineTexFill": "{{ surface0.hex }}",
+    "texBlockFill": "{{ mantle.hex }}",
+    "quoteBar": "{{ accent.hex }}",
     "textColors": {
-      "gray": "#{{ c.overlay2.hex }}",
-      "red": "#{{ c.red.hex }}",
-      "orange": "#{{ c.peach.hex }}",
-      "yellow": "#{{ c.yellow.hex }}",
-      "green": "#{{ c.green.hex }}",
-      "blue": "#{{ c.blue.hex }}",
-      "purple": "#{{ c.mauve.hex }}"
+      "gray": "{{ overlay2.hex }}",
+      "red": "{{ red.hex }}",
+      "orange": "{{ peach.hex }}",
+      "yellow": "{{ yellow.hex }}",
+      "green": "{{ green.hex }}",
+      "blue": "{{ blue.hex }}",
+      "purple": "{{ mauve.hex }}"
     },
     "highlights": {
-      "light-gray": "#{{ c.overlay2.hex }}26",
-      "medium-gray": "#{{ c.overlay2.hex }}40",
-      "gray": "#{{ c.overlay2.hex }}59",
-      "light-red": "#{{ c.red.hex }}26",
-      "red": "#{{ c.red.hex }}59",
-      "light-orange": "#{{ c.peach.hex }}26",
-      "orange": "#{{ c.peach.hex }}59",
-      "light-yellow": "#{{ c.yellow.hex }}40",
-      "yellow": "#{{ c.yellow.hex }}59",
-      "light-green": "#{{ c.green.hex }}26",
-      "green": "#{{ c.green.hex }}59",
-      "light-blue": "#{{ c.blue.hex }}26",
-      "blue": "#{{ c.blue.hex }}59",
-      "light-purple": "#{{ c.mauve.hex }}26",
-      "purple": "#{{ c.mauve.hex }}59"
+      "light-gray": "{{ overlay2 | mod(opacity=0.15) | hex }}",
+      "medium-gray": "{{ overlay2 | mod(opacity=0.25) | hex }}",
+      "gray": "{{ overlay2 | mod(opacity=0.35) | hex }}",
+      "light-red": "{{ red | mod(opacity=0.15) | hex }}",
+      "red": "{{ red | mod(opacity=0.35) | hex }}",
+      "light-orange": "{{ peach | mod(opacity=0.15) | hex }}",
+      "orange": "{{ peach | mod(opacity=0.35) | hex }}",
+      "light-yellow": "{{ yellow | mod(opacity=0.25) | hex }}",
+      "yellow": "{{ yellow | mod(opacity=0.35) | hex }}",
+      "light-green": "{{ green | mod(opacity=0.15) | hex }}",
+      "green": "{{ green | mod(opacity=0.35) | hex }}",
+      "light-blue": "{{ blue | mod(opacity=0.15) | hex }}",
+      "blue": "{{ blue | mod(opacity=0.35) | hex }}",
+      "light-purple": "{{ mauve | mod(opacity=0.15) | hex }}",
+      "purple": "{{ mauve | mod(opacity=0.35) | hex }}"
     }
   }
 }
