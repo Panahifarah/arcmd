@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the theme files
+        run: |
+          set -euo pipefail
+          for flavor in latte frappe macchiato mocha; do
+            count=0
+            for file in themes/"$flavor"/catppuccin-"$flavor"-*.json; do
+              jq -e 'type == "object" and (has("light") or has("dark"))' "$file" >/dev/null ||
+                { echo "::error file=$file::not a valid theme"; exit 1; }
+              count=$((count + 1))
+            done
+            [ "$count" -eq 14 ] || { echo "::error::$flavor has $count themes, expected 14"; exit 1; }
+          done
